@@ -1,0 +1,183 @@
+.container .title {
+  color: #7ef7c3;
+  font-size: 2.8rem;
+  text-align: center;
+  margin: 2rem 0 1rem;
+  text-shadow: 0 2px 10px rgba(126, 247, 195, 0.3);
+  font-weight: 700;
+  position: relative;
+}
+
+.title::after {
+  content: '';
+  position: absolute;
+  bottom: -10px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 100px;
+  height: 4px;
+  background: linear-gradient(90deg, #ff85a2, #7ef7c3);
+  border-radius: 2px;
+}
+
+.title .query-text {
+  color: #ff85a2;
+  text-shadow: 0 2px 10px rgba(255, 133, 162, 0.3);
+}
+
+.movies-container {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 2rem;
+  padding: 2rem;
+  max-width: 1400px;
+  margin: 0 auto;
+}
+
+.movies-container div {
+  width: 350px; /* Cards largos */
+  color: white;
+  margin-bottom: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  background: linear-gradient(145deg, #2d1b35 0%, #1a1a2e 100%);
+  padding: 2rem; /* Mais padding interno */
+  border-radius: 25px; /* Bordas mais arredondadas */
+  border: 3px solid #ff85a2; /* Borda mais grossa */
+  box-shadow: 0 8px 32px rgba(255, 133, 162, 0.2);
+  transition: all 0.3s ease;
+  position: relative;
+  overflow: hidden;
+}
+
+.movies-container div::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 4px;
+  background: linear-gradient(90deg, #ff85a2, #7ef7c3);
+}
+
+.movies-container div:hover {
+  transform: translateY(-10px) scale(1.02);
+  border-color: #7ef7c3;
+  box-shadow: 0 15px 40px rgba(126, 247, 195, 0.3);
+}
+
+.movies-container div img {
+  max-width: 100%;
+  border-radius: 15px; /* Bordas mais arredondadas na imagem */
+  margin-bottom: 1.5rem;
+  border: 3px solid #7ef7c3; /* Borda mais grossa */
+  height: 450px; /* Imagem mais alta */
+  object-fit: cover;
+}
+
+.movies-container div img,
+.movies-container div p {
+  margin-bottom: 1rem;
+}
+
+.movies-container div h2 {
+  margin-bottom: 1rem;
+  color: #7ef7c3;
+  font-size: 1.5rem; /* Fonte maior */
+  font-weight: 700; /* Negrito */
+  line-height: 1.4;
+  min-height: 70px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+}
+
+.movies-container div p {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  color: #ff85a2;
+  font-weight: 500;
+  font-size: 1.2rem; /* Fonte maior para avaliação */
+}
+
+.movies-container div svg {
+  color: #ffd700;
+  font-size: 1.3rem;
+}
+
+.movies-container div a {
+  background: linear-gradient(135deg, #ff85a2 0%, #ff6b9d 100%);
+  border: 2px solid #ff85a2;
+  border-radius: 25px;
+  color: white;
+  padding: 1rem 1.5rem; /* Padding maior */
+  text-align: center;
+  font-weight: 600;
+  transition: all 0.3s ease;
+  margin-top: 1rem;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  font-size: 1rem; /* Fonte maior do botão */
+}
+
+.movies-container div a:hover {
+  background: linear-gradient(135deg, #7ef7c3 0%, #4ae8a4 100%);
+  border-color: #7ef7c3;
+  color: #1a1a2e;
+  transform: translateY(-2px);
+  box-shadow: 0 5px 15px rgba(126, 247, 195, 0.4);
+}
+
+/* Responsividade */
+@media (max-width: 1200px) {
+  .movies-container div {
+    width: 320px; /* Um pouco menor em telas médias */
+  }
+}
+
+@media (max-width: 768px) {
+  .movies-container {
+    gap: 1.5rem;
+    padding: 1rem;
+  }
+  
+  .movies-container div {
+    width: 100%; /* Ocupa toda a largura em mobile */
+    max-width: 400px;
+    margin: 0 auto;
+    padding: 1.5rem;
+  }
+  
+  .container .title {
+    font-size: 2.2rem;
+    margin: 1.5rem 0 1rem;
+  }
+  
+  .movies-container div img {
+    height: 400px; /* Imagem um pouco menor em tablet */
+  }
+}
+
+@media (max-width: 480px) {
+  .movies-container div {
+    padding: 1.2rem;
+  }
+  
+  .movies-container div img {
+    height: 350px; /* Imagem menor em mobile */
+  }
+  
+  .movies-container div h2 {
+    font-size: 1.3rem;
+    min-height: 60px;
+  }
+  
+  .container .title {
+    font-size: 1.8rem;
+  }
+}
